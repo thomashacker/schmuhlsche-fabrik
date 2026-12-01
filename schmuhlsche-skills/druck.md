@@ -43,3 +43,7 @@
 2. Einstellungen wie oben, Pausen setzen.
 3. Slicen, Gramm und Zeit notieren, mit der Schätzung vergleichen.
 4. Nach dem Druck: sofort gegen Gegenstück probieren, Ergebnis zurückmelden.
+
+Slict ein Agent selbst (Slicer-CLI), dann nur mit Projekt oder Presets, die der Nutzer gespeichert
+hat, nie mit erfundenen: falsche Bettgröße oder Temperatur kann den Drucker beschädigen. Starten
+am Drucker bleibt beim Nutzer.

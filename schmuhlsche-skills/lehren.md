@@ -99,6 +99,11 @@ Messen und Annahmen · Einkauf · 3D-Druck · CAD und Modell · Elektrik · Soft
 - **Kabel nicht als Dekoration.** Erste Kabel liefen durch den Schlagbereich und ineinander.
   Regel: Adern mit echten Wegen routen, Kollisionen prüfen lassen, Kabellängen prüfen.
   (DragonFist)
+- **Varianten nach Form zählen, nicht nach Merkmal.** Die Sensormodule wurden nach Kabelrichtung
+  und Laschenseite in vier Dateien sortiert; zwei davon waren nur um 180° gedrehte Kopien der
+  anderen. Regel: Druckvarianten im Build gegeneinander drehen und vergleichen (Differenzvolumen 0 =
+  gleich), jede Variante bekommt eine eingravierte Kennung, die dem Dateinamen entspricht.
+  (DragonFist)
 - **Klemmen-Einlässe zählen inklusive Brücken.** Eine Wago 221-415 hat 5 Einlässe, aber jede
   Brücke zur nächsten Wago kostet 2. Regel: Einlässe pro Schiene im Build zählen. (DragonFist)
 

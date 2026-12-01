@@ -37,6 +37,18 @@ pico/  app/  monitor/  tests/   Firmware, Oberfläche, Live-Monitor, pytest
   Druckbett-Maß, Kollisionen, Kabellänge, Klemmen-Einlässe, Filament gegen Rollen,
   physikalische Grenzen des Projekts.
 - Eine Pinbelegung (`pins.json`) für Firmware, Simulation, Schaltplan und Anleitung.
+- Gleiche Druckteile zusammenfassen und mit Kennung gravieren (siehe `lehren.md`, CAD).
+
+## Robuste Geometrie (build123d)
+
+- Nach jeder Boolean-Operation Volumen prüfen: Ändert es sich nicht, ist sie still gescheitert.
+- Nichts bündig vereinigen: Anbauten 1–2 mm einbetten, tangentiale Kontakte um ca. 0,3 mm
+  versetzen. Lässt sich ein Merkmal anbauen oder wegschneiden, lieber wegschneiden.
+- Kanten für Fillets nach Lage und Richtung wählen, nie nach Index; die Reihenfolge ändert sich
+  mit jedem Umbau. Schlägt ein Fillet fehl: Radius kleiner, weniger Kanten, später im Ablauf.
+- Erst messen, dann rendern. Das Bild prüft nur die Optik und wird mit der Haltung angeschaut, dass
+  mindestens ein Fehler drin ist: richtig herum? alle Merkmale da (zählen)? symmetrisch, wo es
+  symmetrisch sein soll? nichts schwebt oder steckt ineinander?
 
 ## Werkzeuge
 
@@ -44,3 +56,6 @@ pico/  app/  monitor/  tests/   Firmware, Oberfläche, Live-Monitor, pytest
 - Ausgabe mit `PYTHONIOENCODING=utf-8`, sonst brechen Umlaute auf Windows.
 - Blender headless zum Rendern von Vorschaubildern; `blender_laden.py` ersetzt Collections.
 - Bambu Studio als Slicer; Gramm und Zeit von dort zurück ins Modell.
+- Fertige Bausteine anderer, vor dem Eigenbau ansehen: `build123d-mcp` (Agent rendert und misst
+  build123d im laufenden Modell), `text-to-cad` und `cadsmith` (Skills für Code-CAD), MCP-Server
+  für Bambu (LAN-Modus) und für FreeCAD/Fusion/Onshape. Installieren nur nach Zustimmung.
