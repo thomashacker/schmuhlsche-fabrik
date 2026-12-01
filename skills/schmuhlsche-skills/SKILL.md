@@ -18,6 +18,10 @@ Lies je nach Phase zusätzlich:
 - `software.md` – Logs, Replay, Sensor-Logik, Tests, Code-Audit, Release aufs Gerät.
 - `rueckschau.md` – wie Lehren am Projektende in diesen Skill zurückfließen.
 
+Werkzeug dazu: die **Schmuhlsche Fabrik** (Repo-Wurzel über diesem Skill, `server.py <projekt>`),
+eine 3D-Ansicht, in der Nutzer und Claude dasselbe Modell sehen, Teile anfassen und Fragen am
+Modell beantworten. Einrichten und Bausteine: `geruest.md`.
+
 ## Grundsätze
 
 1. **Kernfunktion zuerst.** Früh festlegen, was das Projekt „geschafft“ macht (bei DragonFist der

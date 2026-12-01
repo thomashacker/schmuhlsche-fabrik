@@ -1,6 +1,8 @@
 # schmuhlsche skills
 
-Claude-Code-Skills aus eigenen Projekten. Jeder Skill wächst mit jedem Projekt.
+Claude-Code-Skills aus eigenen Projekten. Jeder Skill wächst mit jedem Projekt. Teil der
+[Schmuhlschen Fabrik](../README.md): das Werkzeug dazu (3D-Ansicht für Mensch und Claude) liegt im
+selben Repo.
 
 | Skill | Wofür |
 |---|---|
@@ -8,10 +10,10 @@ Claude-Code-Skills aus eigenen Projekten. Jeder Skill wächst mit jedem Projekt.
 
 ## Einbinden
 
-Ordner nach `~/.claude/skills/` verlinken, z. B. unter Windows:
+Ordner nach `~/.claude/skills/` verlinken, z. B. unter Windows aus dem Repo-Ordner:
 
 ```powershell
-New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\schmuhlsche-skills" -Target "$PWD\schmuhlsche-skills"
+New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\schmuhlsche-skills" -Target "$PWD\skills\schmuhlsche-skills"
 ```
 
 ## Pflege

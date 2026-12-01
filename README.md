@@ -1,11 +1,18 @@
 # Schmuhlsche Fabrik
 
-Gemeinsame 3D-Ansicht für Hardware-Projekte: Mensch und Claude schauen auf dasselbe Modell,
-jede Auswahl, jedes Ausblenden, Explosion und Schnitt erscheinen in allen offenen Fenstern.
+Werkzeug und Handbuch für Hardware-Projekte mit Claude:
+
+| Teil | Was |
+|---|---|
+| [`skills/`](skills/README.md) | Die schmuhlschen Skills: wie wir planen, konstruieren, drucken, verkabeln, prüfen |
+| `app/`, `server.py` | Gemeinsame 3D-Ansicht: Mensch und Claude schauen auf dasselbe Modell |
+| `projekte/` | Ein JSON je Projekt (DragonFist ist das erste) |
 
 ```
 python server.py dragonfist      ->  http://localhost:8765
 ```
+
+Jede Auswahl, jedes Ausblenden, Explosion und Schnitt erscheinen in allen offenen Fenstern.
 
 Ein Projekt ist eine JSON-Datei in `projekte/` mit dem Ordner der Modelldateien (`wurzel`, relativ
 zu `projekte/`) und den `.glb`-Gruppen. Baut das Projekt neu, lädt die App von selbst neu.

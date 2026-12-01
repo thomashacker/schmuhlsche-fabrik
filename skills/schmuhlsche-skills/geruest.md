@@ -38,6 +38,31 @@ pico/  app/  monitor/  tests/   Firmware, Oberfläche, Live-Monitor, pytest
   physikalische Grenzen des Projekts.
 - Eine Pinbelegung (`pins.json`) für Firmware, Simulation, Schaltplan und Anleitung.
 - Gleiche Druckteile zusammenfassen und mit Kennung gravieren (siehe `lehren.md`, CAD).
+- Kabel als Kreisquerschnitt entlang einer glatten Bahn: Ecken mit Biegeradius (≈ 4 × Ø, bei
+  kurzen Strecken enger), nie gerade Stücke mit Kugeln. Prüfung im Build: Mittellinie hält einen
+  Radius Abstand zu jedem Bauteil und zu jedem anderen Kabel, die Enden (≈ 10 mm) stecken in
+  Klemme oder Buchse und zählen nicht. Jedes Kabel bekommt eine eigene Spur.
+- Herstellermodelle (STEP vom Hersteller, nie ins Repo): einlesen, Kleinteile unter ≈ 4 mm weglassen,
+  als BREP zwischenspeichern, Buchsen-Positionen aus dem Modell lesen und Kabel dort enden lassen.
+
+## Laufzeit
+
+- Jeder Build misst seine Schritte (`laufzeit.py`: `schritt("Name")`, am Ende `speichern()`) und
+  hängt sie an `laufzeit_verlauf.csv` an. Wird ein Build langsamer, sieht man den Schritt sofort.
+- Erst messen, dann beschleunigen. Häufigster Grund für Langsamkeit: dieselbe Baugruppe wird
+  mehrfach gerechnet. Abhilfe in dieser Reihenfolge: einmal rechnen und weitergeben (`lru_cache`,
+  Aufrufer bekommen eine Kopie der Liste) → teure reine Formen als BREP auf die Platte, gültig bis
+  sich ihre Quelldateien ändern → erst dann parallelisieren. OpenCascade-Parallelmodus hilft bei
+  vielen kleinen Booleschen Schritten nicht.
+- Nie zwischenspeichern, was beim Rechnen Nebenwirkungen hat (z. B. eine Funktion, die nebenbei
+  festlegt, welche Laschen umgedreht werden).
+- Nach jeder Beschleunigung beweisen, dass das Ergebnis gleich ist: Bericht vergleichen, STLs per
+  Prüfsumme; weicht eine ab, Eckpunkte, Volumen und Fläche vergleichen.
+
+## Namen
+
+Ein Teil heißt, was es ist, nicht wo es sitzt: Kaufteile mit Typ und Größe („Halbrund 4 × 16“),
+Druckteile wie ihre Druckdatei („Sensormodul 2“). Lage und Nummer sieht man im Modell.
 
 ## Robuste Geometrie (build123d)
 
@@ -54,6 +79,10 @@ pico/  app/  monitor/  tests/   Firmware, Oberfläche, Live-Monitor, pytest
 
 - Python-Umgebung für build123d unter kurzem Pfad (z. B. `%USERPROFILE%\b123d`).
 - Ausgabe mit `PYTHONIOENCODING=utf-8`, sonst brechen Umlaute auf Windows.
+- **Schmuhlsche Fabrik** (dieses Repo, `server.py <projekt>`): gemeinsame 3D-Ansicht. Der Nutzer
+  dreht, wählt, schiebt Teile; Claude liest Auswahl und Lage über `window.werkbank` bzw. die
+  Server-API, zeigt Antworten direkt im Modell und holt Bilder mit `bild()`. Neues Projekt: ein
+  JSON in `projekte/` (Baugruppen, Farben, Namensregeln, Druckdateien).
 - Blender headless zum Rendern von Vorschaubildern; `blender_laden.py` ersetzt Collections.
 - Bambu Studio als Slicer; Gramm und Zeit von dort zurück ins Modell.
 - Fertige Bausteine anderer, vor dem Eigenbau ansehen: `build123d-mcp` (Agent rendert und misst
