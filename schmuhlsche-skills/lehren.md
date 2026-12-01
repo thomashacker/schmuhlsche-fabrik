@@ -26,6 +26,12 @@ Messen und Annahmen · Einkauf · 3D-Druck · CAD und Modell · Elektrik · Soft
 
 ## Einkauf
 
+- **Billig-Teil mit eigener Firmware kostet mehr als es spart.** Ein No-Name-USB-Lautsprecher
+  (Jieli-Mehrzweckchip) wählt beim Einschalten seinen Modus und bleibt stumm, wenn der Host zu
+  langsam bootet. Am Jetson ließ sich das per Software nicht beheben, weil die USB-Ports keinen
+  schaltbaren Strom haben; die geschlossene Kiste hätte wieder geöffnet werden müssen. Regel:
+  Kernteile durch das Quality Gate in SKILL.md schicken; Standardgeräte mit benanntem Chip und
+  Berichten von derselben Plattform bevorzugen. (DragonFist)
 - **Versand und Zoll mitrechnen.** Sensoren aus den USA: 80 $ Ware, aber 156 $ mit Express und
   Einfuhrumsatzsteuer. Regel: Gesamtpreis bis zur Haustür nennen, bevor bestellt wird. (DragonFist)
 - **Gelieferte Artikelnummer prüfen.** Wago 221-412 kam statt 221-415. Regel: Beim Auspacken

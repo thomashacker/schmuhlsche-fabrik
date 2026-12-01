@@ -58,6 +58,14 @@ Lies je nach Phase zusätzlich:
 
 ### 2. Einkauf und Inventur
 - Links nur zu Herstellern oder seriösen Händlern, keine Marktplatz-Dubletten.
+- **Quality Gate vor jedem Kauf.** Jedes Teil, auf das die Kernfunktion angewiesen ist, muss diese
+  Fragen bestehen, sonst wird es nicht gekauft, egal wie billig:
+  1. Verhält es sich nach Standard (USB-Klasse, Datenblatt, Pinout) statt nach eigener Firmware-Logik?
+  2. Gibt es echte Berichte zum Einsatz an genau unserer Plattform (Jetson, Pi, Pico)?
+  3. Lässt es sich im eingebauten Zustand prüfen, zurücksetzen und tauschen?
+  4. Ist der Hersteller bzw. Chip benannt? No-Name-Mehrzweckgeräte („BT + USB + AUX“) meiden.
+  Gespart wird nur bei Teilen, deren Ausfall nichts blockiert. Zehn Euro mehr sind billiger als
+  ein Abend Fehlersuche oder eine wieder geöffnete Kiste.
 - Bestellstand in einer privaten `bestellt.json` (Shop, Datum, Inhalt, Preis, Status, Haken).
   Die Einkaufsliste wird daraus erzeugt und hakt automatisch ab.
 - Beim Eintreffen: **Artikelnummer gegen Bestellung prüfen** (Wago 221-412 statt -415 kam vor)
