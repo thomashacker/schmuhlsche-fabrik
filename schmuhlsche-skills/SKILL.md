@@ -43,6 +43,12 @@ Lies je nach Phase zusätzlich:
    beziffert (alt / neu / Kontrolle).
 10. **Für Menschen und Transport bauen.** Was angefasst, getragen oder gerüttelt wird, hat
     keine scharfen Kanten, keine losen Stecker und meldet fehlende Hardware selbst.
+11. **Modular und wartbar bauen.** Jedes Verschleiß- oder Funktionsteil (Sensor, Rechner, Netzteil,
+    Lautsprecher) lässt sich einzeln erreichen und tauschen, ohne Nachbarteile abzubauen: eigenes
+    Modul, eigene Schraube, steckbare Leitung, Deckel statt Gehäuse-Abnehmen. Gehäuse erst leer
+    montieren, dann bestücken, zuletzt schließen. Schnittstellen (Maße, Stecker, Protokolle) so
+    festlegen, dass eine neue Version eines Moduls ins alte Gerät passt. Prüffrage bei jedem
+    Entwurf: Wie lange dauert es, Teil X im eingebauten Zustand zu tauschen?
 
 ## Phasen
 

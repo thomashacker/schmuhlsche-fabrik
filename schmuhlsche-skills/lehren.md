@@ -73,6 +73,11 @@ Messen und Annahmen · Einkauf · 3D-Druck · CAD und Modell · Elektrik · Soft
 
 ## CAD und Modell
 
+- **Ein Sensor darf nicht das ganze Gerüst kosten.** Im ersten Käfig waren die Sensoren in einem
+  durchgehenden Gitter mit kleinen Schrauben befestigt; um einen Sensor neu auszurichten, musste die
+  Kiste geöffnet und das Gerüst abgebaut werden, die Kontrollbox ließ sich nur mit allen Kabeln
+  abnehmen. Regel: Jedes Funktionsteil als eigenes, einzeln verschraubtes Modul; Gehäuse als Rahmen
+  mit Deckel. Siehe Grundsatz 11. (DragonFist)
 - **Kabel brauchen Raum, nicht nur einen Weg.** Die Technikbox war voll mit Steckern,
   Knickschutz und Überlängen; Kabel mussten gestopft werden, Stecker rutschten heraus.
   Regel: Jedes Kabel als Körper planen: Stecker mit Knickschutz, Biegeradius (≥ 5 × Ø),
