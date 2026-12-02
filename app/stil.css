@@ -67,6 +67,22 @@ label.zeile { display:flex; align-items:center; gap:6px; cursor:pointer; }
 #deckWert { width:38px; text-align:right; color:var(--dim); }
 #schwebe { position:absolute; pointer-events:none; background:rgba(20,20,20,.85); color:#fff; font-size:12px; padding:3px 8px; border-radius:5px; z-index:6; white-space:nowrap; transform:translate(12px, 12px); }
 #schwebe[hidden] { display:none; }
+
+.aufklapp { cursor:pointer; user-select:none; }
+#kabelListe { font-size:13px; max-height:320px; overflow-y:auto; }
+#kabelListe[hidden] { display:none; }
+.kabel { display:grid; grid-template-columns:12px 1fr auto; gap:2px 8px; align-items:center; padding:4px 6px; border-radius:4px; cursor:pointer; }
+.kabel:hover { background:var(--hover); }
+.kabel.wahl { background:var(--acc); color:#fff; }
+.kabel .punkt { width:10px; height:10px; border-radius:50%; border:1px solid var(--line); }
+.kabel .name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.kabel .laenge { color:var(--dim); font-size:12px; }
+.kabel .weg { grid-column:2 / 4; color:var(--dim); font-size:11px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.kabel.wahl .laenge, .kabel.wahl .weg { color:#fff; }
+#kabelZeile { position:absolute; left:0; top:0; transform:translate(-50%, 0); background:var(--panel); border:1px solid var(--line); border-radius:8px;
+  padding:5px 10px; font-size:12px; box-shadow:0 4px 16px rgba(0,0,0,.15); z-index:5; white-space:nowrap; pointer-events:none; }
+#kabelZeile[hidden] { display:none; }
+#kabelZeile .ende { color:#1fb6ff; font-weight:600; }
 #stoss { position:absolute; right:12px; top:12px; max-width:300px; background:#c0392b; color:#fff; border-radius:8px; padding:8px 12px; font-size:13px; z-index:5; }
 #stoss[hidden] { display:none; }
 

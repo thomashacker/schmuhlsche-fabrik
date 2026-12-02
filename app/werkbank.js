@@ -6,6 +6,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { acceleratedRaycast, computeBoundsTree } from 'three-mesh-bvh';
 import { stoesst, huelle } from './kollision.js';
+import { zuordnen } from './kabel.js';
 
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 if (!location.search.includes('ohnebvh')) THREE.Mesh.prototype.raycast = acceleratedRaycast;   // Klick und Hover über BVH
@@ -52,6 +53,7 @@ let z = { auswahl: [], versteckt: [], stufen_aus: [], explosion: 0, schnitt: nul
 const markiert = new Map();
 let stoss = new Map();                  // bewegtes Teil -> Teile, an die es neu anstößt
 let hover = null;
+let kabel = [];                         // Kabelteile mit userData.kabel = { d, laenge, von, nach }
 let neuZeichnen = true;
 const zeichne = () => { neuZeichnen = true; };
 
@@ -216,7 +218,13 @@ async function laden() {
     t.userData.weg = p.worldToLocal(c.clone().add(c.clone().sub(mitte))).sub(p.worldToLocal(c.clone()));
   }
   modell.traverse(o => { if (o.isMesh && o.geometry.attributes.position?.count && !o.geometry.boundsTree) o.geometry.computeBoundsTree(); });
+  kabel = [];
+  if (projekt.kabel) {
+    const daten = await fetch(`/modell/${encodeURIComponent(projekt.kabel)}?t=${t}`).then(r => r.ok ? r.json() : []).catch(() => []);
+    kabel = zuordnen(daten, teile, vonCad, projekt.kabelziele ? new RegExp(projekt.kabelziele) : null);
+  }
   baum();
+  kabelListe();
   anwenden(z, true);
   $('stand').textContent = projekt.stand ? new Date(projekt.stand * 1000).toLocaleString('de-DE') : '–';
   zeichne();
@@ -269,6 +277,11 @@ function filtern() {
     g.div.style.display = treffer ? '' : 'none';
     if (q) g.div.classList.add('offen');
   }
+  for (const t of kabel) {
+    if (!t.userData.kabelZeile) continue;
+    const k = t.userData.kabel, text = [t.userData.name, teile.get(k.von)?.userData.name, teile.get(k.nach)?.userData.name].join(' ');
+    t.userData.kabelZeile.style.display = !q || text.toLowerCase().includes(q) ? '' : 'none';
+  }
 }
 $('suche').oninput = filtern;
 
@@ -279,6 +292,7 @@ function leiste() {
     c.toggle('wahl', z.auswahl.includes(id));
     c.toggle('aus', z.versteckt.includes(id));
     c.toggle('bewegt', id in z.lage);
+    t.userData.kabelZeile?.classList.toggle('wahl', z.auswahl.includes(id));
   }
   $('allesZurueck').hidden = !Object.keys(z.lage).length;
   const wahl = z.auswahl.filter(i => teile.has(i));
@@ -298,6 +312,7 @@ function leiste() {
 // ---------- Darstellung ----------
 
 const HELL = new THREE.Color(0xff7a1a), ROT = new THREE.Color(0xff1a1a), SCHWARZ = new THREE.Color(0), SCHEIN = new THREE.Color(0x9fc4ff);
+const ENDE = new THREE.Color(0x1fb6ff);
 function material(t, farbe, deckung, staerke = 0.45) {
   t.traverse(o => {
     if (!o.isMesh || o.userData.glanz) return;
@@ -313,14 +328,22 @@ function material(t, farbe, deckung, staerke = 0.45) {
   });
 }
 
+// Enden der gewählten Kabel: woher und wohin
+function kabelEnden() {
+  const e = new Set();
+  for (const id of z.auswahl) { const k = teile.get(id)?.userData.kabel; if (k) [k.von, k.nach].forEach(i => i && e.add(i)); }
+  return e;
+}
+
 function faerben() {
-  const wahl = new Set(z.auswahl), anstoss = new Set();
+  const wahl = new Set(z.auswahl), anstoss = new Set(), enden = kabelEnden();
   for (const [a, liste] of stoss) { anstoss.add(a); liste.forEach(i => anstoss.add(i)); }
   const fokus = z.roentgen && (wahl.size || markiert.size);
   for (const t of teile.values()) {
-    const id = t.userData.id, wichtig = wahl.has(id) || markiert.has(id) || anstoss.has(id);
+    const id = t.userData.id, ende = enden.has(id) && !wahl.has(id);
+    const wichtig = wahl.has(id) || markiert.has(id) || anstoss.has(id) || ende;
     const schein = id === hover && !wahl.has(id) && !anstoss.has(id);
-    const farbe = anstoss.has(id) ? ROT : wahl.has(id) ? HELL : schein ? SCHEIN : markiert.get(id);
+    const farbe = anstoss.has(id) ? ROT : wahl.has(id) ? HELL : ende ? ENDE : schein ? SCHEIN : markiert.get(id);
     const deckung = z.deckkraft[id] ?? (fokus && !wichtig ? 0.12 : 1);
     material(t, farbe, deckung, anstoss.has(id) ? 0.8 : schein ? 0.22 : 0.45);
   }
@@ -520,7 +543,7 @@ const werkzeug = $('werkzeug'), p3 = new THREE.Vector3();
 function werkzeugLeiste() {
   const wahl = auswahlTeile();
   werkzeug.hidden = !wahl.length || messen;
-  if (werkzeug.hidden) { $('mehrMenue').hidden = true; return; }
+  if (werkzeug.hidden) { $('mehrMenue').hidden = true; $('kabelZeile').hidden = true; return; }
   $('wahlName').textContent = wahl.length === 1 ? wahl[0].userData.name : `${wahl.length} Teile`;
   $('wahlName').title = wahl.map(t => t.userData.name).join('\n');
   werkzeug.querySelector('[data-tun=bewegen]').classList.toggle('on', modus === 'bewegen');
@@ -534,6 +557,16 @@ function werkzeugLeiste() {
     $('druckInfo').querySelector('.klein').textContent = projekt.druckordner || '';
   }
   $('cadInfo').textContent = wahl.length === 1 ? `im CAD: ${wahl[0].userData.cad}` : '';
+  const k = wahl.length === 1 && wahl[0].userData.kabel;
+  $('kabelZeile').hidden = !k;
+  if (k) {
+    const n = id => teile.get(id)?.userData.name ?? 'frei';
+    $('kabelZeile').innerHTML = '<span class="ende"></span> → <span class="ende"></span> · ca. ';
+    const [a, b] = $('kabelZeile').querySelectorAll('.ende');
+    a.textContent = n(k.von);
+    b.textContent = n(k.nach);
+    $('kabelZeile').append(`${k.laenge} mm · Ø ${String(k.d).replace('.', ',')} mm`);
+  }
   const d = z.deckkraft[wahl[0].userData.id] ?? 1;
   $('deckRegler').value = Math.round(d * 100);
   $('deckWert').textContent = `${Math.round(d * 100)} %`;
@@ -547,10 +580,45 @@ function werkzeugPosition() {
   p3.y = h.max.y;
   p3.project(cam);
   const w = view.clientWidth, hh = view.clientHeight;
-  const x = Math.min(Math.max((p3.x + 1) / 2 * w, 180), w - 180), y = Math.min(Math.max((1 - p3.y) / 2 * hh, 60), hh - 20);
+  const x = Math.min(Math.max((p3.x + 1) / 2 * w, 180), w - 180), y = Math.min(Math.max((1 - p3.y) / 2 * hh, 100), hh - 20);
   werkzeug.style.left = `${x}px`;
   werkzeug.style.top = `${y}px`;
+  const kz = $('kabelZeile');                                    // Kabel: von → nach über der Leiste
+  if (!kz.hidden) {
+    kz.style.left = `${x}px`;
+    kz.style.top = `${y - werkzeug.offsetHeight - 12 - kz.offsetHeight - 6}px`;
+  }
 }
+
+// ---------- Kabelliste ----------
+
+function kabelListe() {
+  $('kabelBlock').hidden = !kabel.length;
+  $('kabelZahl').textContent = kabel.length;
+  const el = $('kabelListe');
+  el.innerHTML = '';
+  const n = id => teile.get(id)?.userData.name ?? 'frei';
+  for (const t of [...kabel].sort((a, b) => a.userData.name.localeCompare(b.userData.name, 'de', { numeric: true }))) {
+    const k = t.userData.kabel, zeile = document.createElement('div');
+    zeile.className = 'kabel';
+    zeile.innerHTML = '<span class="punkt"></span><span class="name"></span><span class="laenge"></span><span class="weg"></span>';
+    const m = [].concat(t.children.find(c => c.isMesh)?.material ?? t.material ?? [])[0];
+    zeile.querySelector('.punkt').style.background = m?.color ? `#${m.color.getHexString()}` : '#888';
+    zeile.querySelector('.name').textContent = t.userData.name;
+    zeile.querySelector('.laenge').textContent = `${k.laenge} mm`;
+    zeile.querySelector('.weg').textContent = `${n(k.von)} → ${n(k.nach)}`;
+    zeile.title = `${t.userData.name}\n${n(k.von)} → ${n(k.nach)}`;
+    zeile.onclick = e => api.waehle(t.userData.id, e.shiftKey || e.ctrlKey);
+    zeile.ondblclick = () => api.fokus([t.userData.id, k.von, k.nach].filter(Boolean));
+    t.userData.kabelZeile = zeile;
+    el.append(zeile);
+  }
+  filtern();
+}
+$('kabelKopf').onclick = () => {
+  const zu = $('kabelListe').hidden = !$('kabelListe').hidden;
+  $('kabelKopf').firstChild.textContent = `${zu ? '▸' : '▾'} Kabel `;
+};
 
 const tun = {
   bewegen: () => werkzeugModus('bewegen'),
@@ -802,6 +870,10 @@ const api = {
     return { verschoben: b.map((n, i) => Math.round((n - a[i]) * 10) / 10), gedreht: Math.round(gedreht * 10) / 10 };
   },
   stoesse: () => Object.fromEntries([...stoss].map(([a, l]) => [a, l])),
+  // Verkabelungsplan: jedes Kabel mit Enden (Bauteil-IDs), Länge und Ø
+  kabel: (suche = '') => kabel.filter(t => !suche || t.userData.id.toLowerCase().includes(suche.toLowerCase()))
+    .map(t => ({ id: t.userData.id, name: t.userData.name, ...t.userData.kabel,
+      vonName: teile.get(t.userData.kabel.von)?.userData.name ?? null, nachName: teile.get(t.userData.kabel.nach)?.userData.name ?? null })),
   // Teil an einer Bildschirmstelle (Anteil 0–1 der Ansicht)
   unter(fx, fy) {
     const r = renderer.domElement.getBoundingClientRect();

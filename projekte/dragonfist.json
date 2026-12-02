@@ -69,6 +69,8 @@
     ["^Blende (unten|oben) (links|rechts).*", "transport_blende_$1_$2.stl"]
   ],
   "druckordner": "cad/ausgabe/druck/",
+  "kabel": "kabel.json",
+  "kabelziele": "^(Empfänger|Sender|Wago|Raspberry|Schraubklemmen-Board Klemmen|Jetson Orin|LED-Streifen|USB-Encoder|Display 7|Knopf-Schalter|Joystick-Mechanik|Netzteil 19 V|Netzteil 5 V|USB-Lautsprecher)",
   "licht": "^IR-Strahl",
   "boden": -106.5
 }
