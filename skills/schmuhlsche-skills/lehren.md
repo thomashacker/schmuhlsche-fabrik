@@ -106,6 +106,11 @@ Messen und Annahmen · Einkauf · 3D-Druck · CAD und Modell · Elektrik · Soft
   (DragonFist)
 - **Klemmen-Einlässe zählen inklusive Brücken.** Eine Wago 221-415 hat 5 Einlässe, aber jede
   Brücke zur nächsten Wago kostet 2. Regel: Einlässe pro Schiene im Build zählen. (DragonFist)
+- **Jedes Teil hält für sich, nicht erst durch den Deckel.** Nest-Hauben und Pico-Deckel lagen nur
+  auf und sollten erst vom Hauptdeckel gehalten werden; ihre Zapfen (2,6 mm, 1,6 mm tief) brachen
+  nach wenigen Steckzyklen. Beim Verkabeln rutschte alles, bevor der Deckel zu war. Regel: Innenteile
+  schrauben (2,5er Holzschraube in 2,2-mm-Loch) oder einrasten, Zapfen ≥ 5 mm und eingebettet; im
+  Prüfdruck auch Montage und mehrfaches Lösen testen, nicht nur die Passung. (DragonFist)
 
 ## Elektrik
 
